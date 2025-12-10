@@ -5,7 +5,7 @@ export const data = LandscapeSchema.make({
   Version: 1,
   Id: 'powersync',
   Name: 'PowerSync',
-  Description: 'Syncs between SQLite on the client-side and Postgres, MongoDB or MySQL on the server-side.',
+  Description: 'Syncs between SQLite on the client-side and Postgres, MongoDB, MySQL or SQL Server on the server-side.',
   Website: 'https://www.powersync.com',
   GitHub: "https://github.com/powersync-ja",
   License: 'FSL-Apache 2.0 (Service) & Apache 2.0 (SDKs)',
@@ -34,15 +34,15 @@ export const data = LandscapeSchema.make({
   },
   ServerSideData: {
     PersistenceMechanism: {
-      data: ['Postgres', 'MongoDB', 'MySQL'],
+      data: ['Postgres', 'MongoDB', 'MySQL', 'SQL Server'],
       comment:
-        'Backend source databases: Postgres, MongoDB, MySQL. Storage of sync bucket data: MongoDB, Postgres',
+        'Backend source databases: Postgres, MongoDB, MySQL, SQL Server. Storage of sync bucket data: MongoDB, Postgres',
     },
     DataModelParadigm: {
       data: 'Relational',
     },
     ExistingDatabaseSupport: {
-      data: 'Works with backend source databases: Postgres, MongoDB, MySQL',
+      data: 'Works with backend source databases: Postgres, MongoDB, MySQL, SQL Server',
     },
     DataSize: {
       data: 'No theoretical limit',

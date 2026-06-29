@@ -5,7 +5,7 @@ export const data = LandscapeSchema.make({
   Version: 1,
   Id: 'powersync',
   Name: 'PowerSync',
-  Description: 'Syncs between SQLite on the client-side and Postgres, MongoDB, MySQL or SQL Server on the server-side.',
+  Description: 'Syncs between SQLite on the client-side and Postgres, MongoDB, MySQL, SQL Server or Convex on the server-side.',
   Website: 'https://www.powersync.com',
   GitHub: "https://github.com/powersync-ja",
   License: 'FSL-Apache 2.0 (Service) & Apache 2.0 (SDKs)',
@@ -21,7 +21,7 @@ export const data = LandscapeSchema.make({
       data: ['TypeScript', 'Swift', 'Kotlin', 'Rust', 'Dart', '.NET'],
     },
     FrameworkIntegrations: {
-      data: ['React', 'React Native', 'Vue', 'Svelte', 'SolidJS', 'Flutter'],
+      data: ['React', 'React Native', 'TanStack', 'Vue', 'Svelte', 'SolidJS', 'Nuxt', 'Flutter'],
     },
   },
   Networking: {
@@ -34,15 +34,15 @@ export const data = LandscapeSchema.make({
   },
   ServerSideData: {
     PersistenceMechanism: {
-      data: ['Postgres', 'MongoDB', 'MySQL', 'SQL Server'],
+      data: ['Postgres', 'MongoDB', 'MySQL', 'SQL Server', 'Convex'],
       comment:
-        'Backend source databases: Postgres, MongoDB, MySQL, SQL Server. Storage of sync bucket data: MongoDB, Postgres',
+        'Backend source databases: Postgres, MongoDB, MySQL, SQL Server, Convex. Storage of sync bucket data: MongoDB, Postgres',
     },
     DataModelParadigm: {
       data: 'Relational',
     },
     ExistingDatabaseSupport: {
-      data: 'Works with backend source databases: Postgres, MongoDB, MySQL, SQL Server',
+      data: 'Works with backend source databases: Postgres, MongoDB, MySQL, SQL Server, Convex',
     },
     DataSize: {
       data: 'No theoretical limit',
@@ -83,12 +83,12 @@ export const data = LandscapeSchema.make({
     FullOrPartialReplication: {
       data: ['Full Replication', 'Partial Replication'],
       comment:
-        'Partial or full replica defined using [Sync Rules](https://docs.powersync.com/usage/sync-rules). Sync Rules can make use of authenticated JWT parameters or client parameters.',
+        'Partial or full replica defined using [Sync Streams](https://docs.powersync.com/sync/overview). Sync Streams can make use of authenticated JWT parameters or parameters provided by the client.',
     },
     ConflictHandling: {
       data: 'Custom conflict resolution supported',
       comment:
-        'Developer defines an upload function which writes local mutations to backend database. Simplest implementation of this results in LWW. Can be customized by developer, including using CRDT data structures like [Yjs](https://www.powersync.com/blog/postgres-and-yjs-crdt-collaborative-text-editing-using-powersync), e.g.',
+        'Developer defines an upload function which writes local mutations to backend database. Simplest implementation of this results in column-level LWW. Can be customized by developer, including using CRDT data structures like [Yjs](https://www.powersync.com/blog/postgres-and-yjs-crdt-collaborative-text-editing-using-powersync), e.g.',
     },
     WhereResolutionOccurs: {
       data: 'Server',
@@ -115,7 +115,7 @@ export const data = LandscapeSchema.make({
     AuthorizationPermissions: {
       data: 'Custom',
       comment:
-        "Reads: Access to data is controlled by authenticated parameters in JWT used in Sync Rules\nWrites: Access controlled using developer's own backend (through which writes go to)",
+        "Reads: Access to data is controlled by authenticated parameters in JWT used in Sync Streams\nWrites: Access controlled using developer's own backend (through which writes go to)",
     },
   },
   DevelopmentWorkflowsDX: {
@@ -125,7 +125,7 @@ export const data = LandscapeSchema.make({
         '[Dashboard](https://docs.powersync.com/usage/tools/powersync-dashboard), [Diagnostic tool to inspect synced data](https://github.com/powersync-ja/powersync-js/tree/main/tools/diagnostics-app)',
     },
     CLI: {
-      data: 'CLI for managing cloud instances of PowerSync Service',
+      data: 'CLI for managing local and cloud instances of PowerSync Service',
     },
   },
 })
